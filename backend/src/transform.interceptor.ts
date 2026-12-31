@@ -25,7 +25,7 @@ export class TransformInterceptor<T> implements NestInterceptor<T, Response<T>> 
         if (typeof data === 'string') {
           try {
             data = JSON.parse(data);
-          } catch (error) {
+          } catch {
             return { message, data, statusCode };
           }
         }

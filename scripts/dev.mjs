@@ -4,9 +4,8 @@ import { existsSync } from 'node:fs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const built = process.argv.includes('--built');
-const startCommand = process.argv.includes('--pro') ? 'start:pro' : 'start';
 
-const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const npmCli = process.env.npm_execpath;
 const backendReadyMessage = 'Server running at port';
 const backendStartupTimeoutMs = 60_000;
 const processes = new Set();
@@ -97,7 +96,7 @@ async function main() {
     throw new Error('Build both applications with npm run build before npm start.');
   }
   const backend = trackProcess(
-    spawn(npmCommand, ['--prefix', 'backend', 'run', built ? startCommand : 'dev'], {
+    spawn(process.execPath, [npmCli, '--prefix', 'backend', 'run', built ? 'start' : 'dev'], {
       cwd: root,
       detached: process.platform !== 'win32',
       stdio: ['inherit', 'pipe', 'pipe'],
@@ -113,7 +112,7 @@ async function main() {
 
   console.log('[dev] API is ready. Starting the frontend...');
   trackProcess(
-    spawn(npmCommand, ['--prefix', 'frontend', 'run', 'dev'], {
+    spawn(process.execPath, [npmCli, '--prefix', 'frontend', 'run', 'dev'], {
       cwd: root,
       detached: process.platform !== 'win32',
       stdio: 'inherit',

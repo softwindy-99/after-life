@@ -77,7 +77,7 @@ export class ResourceService {
         );
       });
     } catch (error) {
-      if (written) await this.storage.delete(written).catch(() => undefined);
+      if (written) await this.storage.delete(written).catch((): void => undefined);
       throw error;
     }
     return { uuid, url: this.signedPath(uuid, 15 * 60) };

@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
-  --font-ui: 'SFMono-Regular', Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei',
-    monospace;
+  --font-ui:
+    'SFMono-Regular', Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
   --font-reading: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --background: 220 23% 6%;
   --foreground: 210 18% 91%;

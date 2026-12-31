@@ -87,8 +87,10 @@ export function Field({
   );
 }
 
-export interface SwitchProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+export interface SwitchProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "type" | "size"
+> {
   label: React.ReactNode;
   description?: React.ReactNode;
 }

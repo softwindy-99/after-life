@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { uuidSchema } from 'src/validation';
 const minutes = z
   .union([z.number(), z.string().regex(/^\d+$/)])
-  .pipe(z.coerce.number().int().min(1).max(2_147_483_647));
+  .pipe(z.coerce.number<string | number>().int().min(1).max(2_147_483_647));
 const letterFields = z
   .object({
     title: z.string().trim().min(1).max(120),

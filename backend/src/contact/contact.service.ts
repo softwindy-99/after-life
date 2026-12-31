@@ -306,19 +306,16 @@ export class ContactService {
         throw new BadRequestException('at least one contact method is required: email or phone');
       }
 
-      let affectedLetters: Letter[] = [];
-      {
-        const linked = await letterRepository.find({
-          where: { contacts: { id: existing.id }, user: { uuid: userUuid }, iSdelete: 0 },
-          select: { id: true, uuid: true },
-          order: { id: 'ASC' },
-        });
-        affectedLetters = await this.lockOwnedLetters(
-          letterRepository,
-          userUuid,
-          linked.map((letter) => letter.uuid),
-        );
-      }
+      const linked = await letterRepository.find({
+        where: { contacts: { id: existing.id }, user: { uuid: userUuid }, iSdelete: 0 },
+        select: { id: true, uuid: true },
+        order: { id: 'ASC' },
+      });
+      const affectedLetters = await this.lockOwnedLetters(
+        letterRepository,
+        userUuid,
+        linked.map((letter) => letter.uuid),
+      );
       const next = contactRepository.merge(existing, {
         ...updateContact,
         displaySummary: this.buildDisplaySummary(mergedAddress),

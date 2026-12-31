@@ -50,12 +50,12 @@ describe('AppController (e2e)', () => {
       .expect(200)
       .expect(({ body }) => {
         expect(body).toEqual({
-          version: '1.0.0',
+          version: '1.1.0',
           status: 'ready',
           ipAddress: expect.any(String),
           supportedClientVersion: {
             min: '0.0.0',
-            max: '1.0.0',
+            max: '1.1.0',
           },
         });
       });

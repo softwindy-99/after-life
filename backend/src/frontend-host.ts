@@ -28,7 +28,7 @@ export function configureFrontendHost(
       setHeaders: (response) => response.setHeader('Cache-Control', 'no-cache'),
     }),
   );
-  frontend.get<{ 0: string }>('*', (request, response, next) => {
+  frontend.get<{ 0: string }>(/^(.*)$/, (request, response, next) => {
     const path = request.params[0];
     if (
       path.split('/').some((part) => part.startsWith('.')) ||

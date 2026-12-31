@@ -40,7 +40,7 @@ export function LettersScreen(props: {
   );
   const staleRecovery = Boolean(
     composer.recovery?.editingUuid &&
-      (!recoveryLetter || recoveryLetter.updatedAt !== composer.recovery.draft.expectedUpdatedAt),
+    (!recoveryLetter || recoveryLetter.updatedAt !== composer.recovery.draft.expectedUpdatedAt),
   );
   const filteredLetters = props.letters.filter((letter) =>
     letter.title.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),

@@ -1,21 +1,15 @@
 {
   "name": "after-life",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "bootstrap": "npm install && npm --prefix backend install && npm --prefix frontend install",
     "dev": "node scripts/dev.mjs",
-    "dev:api": "npm --prefix backend run dev",
-    "dev:web": "npm --prefix frontend run dev",
-    "build": "npm run build:api && npm run build:web",
-    "build:api": "npm --prefix backend run build",
-    "build:web": "npm --prefix frontend run build",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "start": "node scripts/dev.mjs --built",
-    "start:api": "npm --prefix backend start",
-    "start:web": "npm --prefix frontend start",
     "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -27,13 +21,10 @@
     "db": "npm --prefix backend run db --",
     "typeorm": "npm --prefix backend run typeorm --",
     "test:web": "npm --prefix frontend test",
-    "test:mysql": "npm run build:api && npm --prefix backend run test:mysql",
-    "start:pro": "node scripts/dev.mjs --built --pro",
-    "start:api:pro": "npm --prefix backend run start:pro",
-    "start:web:pro": "npm --prefix frontend run start:pro"
+    "test:mysql": "npm --prefix backend run build && npm --prefix backend run test:mysql"
   },
   "devDependencies": {
-    "prettier": "3.2.5"
+    "prettier": "3.10.3"
   },
   "author": {
     "name": "softwindy",

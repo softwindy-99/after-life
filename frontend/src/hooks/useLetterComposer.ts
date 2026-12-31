@@ -75,7 +75,7 @@ export function useLetterComposer(ownerUuid: string) {
       if (controller.signal.aborted || !isCurrentSession()) return;
       initial.current = JSON.stringify(canonicalDraft(asNew ? emptyLetter : original));
       setDraft({ ...next, content: resolved.html });
-      setEditingUuid(asNew ? null : saved?.editingUuid ?? letter?.uuid ?? null);
+      setEditingUuid(asNew ? null : (saved?.editingUuid ?? letter?.uuid ?? null));
       setResourceWarning(
         asNew
           ? "已作为新信恢复，原信件的私有附件需要重新上传。"

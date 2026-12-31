@@ -2,7 +2,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 42%, hsl(var(--accent) / 0.025), transparent 62%),
+  background:
+    radial-gradient(ellipse at 50% 42%, hsl(var(--accent) / 0.025), transparent 62%),
     hsl(var(--background));
 }
 .startup-screen > :not(.startup-hud) {

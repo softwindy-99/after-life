@@ -8,6 +8,8 @@ import webPush = require('web-push');
 import { NotificationService } from './notification.service';
 import { PushSubscriptionRecord } from './push-subscription.entity';
 
+jest.mock('web-push', () => ({ ...jest.requireActual<typeof webPush>('web-push') }));
+
 describe('NotificationService', () => {
   let service: NotificationService;
   let subscriptionRepository: ReturnType<typeof createMockRepository>;

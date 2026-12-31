@@ -4,14 +4,13 @@ NestJS + TypeORM + MySQL。源码、测试、依赖和构建产物位于 `backen
 
 ## 命令
 
-使用 Node.js 22.12+，以下命令在 `backend/` 执行：
+使用 Node.js 24.15+ (24.x) / 26+，以下命令在 `backend/` 执行：
 
 | 命令                                    | 用途                                   |
 | --------------------------------------- | -------------------------------------- |
 | `npm install`                           | 安装依赖                               |
 | `npm run dev`                           | 启动开发服务，默认端口 3000            |
-| `npm run build` / `npm start`           | pro 构建 / test 运行 `dist/main.js`    |
-| `npm run start:pro`                     | 使用 pro 配置运行生产 API              |
+| `npm run build` / `npm start`           | pro 构建 / pro 运行 `dist/main.js`     |
 | `npm run lint` / `npm run format:check` | 代码与格式检查                         |
 | `npm test`                              | 单元测试及覆盖率                       |
 | `npm run test:e2e`                      | HTTP 回归测试                          |
@@ -70,7 +69,7 @@ REST 接口仅开放给人类管理员会话：`GET/PUT /admin/storage`、`POST 
 
 ## Docker 部署
 
-在仓库根目录执行 `docker compose up -d --build`，访问 `http://localhost:8080`。构建文件为根目录 [Dockerfile](../Dockerfile) 和 [compose.yaml](../compose.yaml)，运行配置位于 [docker/](../docker/)。镜像使用 Node.js 22 和 Ubuntu 24.04 提供的 MySQL 8.0。Nest 直接托管 `frontend/dist`，在 `/api` 下提供控制器。浏览器页面支持 SPA 回退，缺失的 API 和静态文件返回 404。
+在仓库根目录执行 `docker compose up -d --build`，访问 `http://localhost:8080`。构建文件为根目录 [Dockerfile](../Dockerfile) 和 [compose.yaml](../compose.yaml)，运行配置位于 [docker/](../docker/)。镜像使用 Node.js 24 和 Ubuntu 24.04 提供的 MySQL 8.0。Nest 直接托管 `frontend/dist`，在 `/api` 下提供控制器。浏览器页面支持 SPA 回退，缺失的 API 和静态文件返回 404。
 
 首次启动生成独立的随机 MySQL root 和应用密码，只创建空数据库与限定到 `after_life.*` 的应用账号。应用表、迁移和初始账号仍由安装向导显式初始化；后续启动不执行应用迁移、种子或重置。容器入口将内置数据库连接和附件目录的缺项写入配置卷中的 `.env`。首次部署时向导自动填入 `127.0.0.1:3306`、用户 `after_life` 和数据库 `after_life`，密码字段显示「已配置，留空使用现有密码」，实际密码不会返回浏览器。修改连接地址、端口、用户或库名后须重新提供密码。
 

@@ -9,11 +9,11 @@ function isMailConfigured(): boolean {
 
   return Boolean(
     process.env.MAIL_HOST?.trim() &&
-      process.env.MAIL_PORT?.trim() &&
-      process.env.MAIL_USER?.trim() &&
-      process.env.MAIL_PASSWORD?.trim() &&
-      Number.isFinite(port) &&
-      port > 0,
+    process.env.MAIL_PORT?.trim() &&
+    process.env.MAIL_USER?.trim() &&
+    process.env.MAIL_PASSWORD?.trim() &&
+    Number.isFinite(port) &&
+    port > 0,
   );
 }
 

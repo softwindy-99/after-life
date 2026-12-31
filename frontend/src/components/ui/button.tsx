@@ -28,8 +28,7 @@ const buttonVariants = cva("ui-button", {
 });
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   busy?: boolean;
 }
@@ -45,7 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         {...props}
-        type={asChild ? undefined : type ?? "button"}
+        type={asChild ? undefined : (type ?? "button")}
         disabled={asChild ? undefined : disabled || busy}
         aria-busy={busy || undefined}
         aria-disabled={asChild && (disabled || busy) ? true : undefined}

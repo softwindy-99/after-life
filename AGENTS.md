@@ -9,16 +9,16 @@
 
 ## Commands and verification
 
-Run commands from the repository root with Node.js 22.12+:
+Run commands from the repository root with Node.js 24.15+ (24.x) / 26+:
 
-| Command             | Purpose                                                 |
-| ------------------- | ------------------------------------------------------- |
-| `npm run bootstrap` | Install API and frontend dependencies                   |
-| `npm run dev`       | Start API, then the Vite console                        |
-| `npm run build:api` | Build only the API                                      |
-| `npm run build`     | Build API and frontend in pro                           |
-| `npm start`         | Serve the built frontend and API from Nest in test      |
-| `npm run check`     | Lint, format check, unit tests, HTTP tests, both builds |
+| Command                          | Purpose                                                 |
+| -------------------------------- | ------------------------------------------------------- |
+| `npm run bootstrap`              | Install API and frontend dependencies                   |
+| `npm run dev`                    | Start API, then the Vite console                        |
+| `npm --prefix backend run build` | Build only the API                                      |
+| `npm run build`                  | Build API and frontend in pro                           |
+| `npm start`                      | Serve the built frontend and API from Nest in pro       |
+| `npm run check`                  | Lint, format check, unit tests, HTTP tests, both builds |
 
 Before finishing code changes, run `npm run lint`, `npm run format:check`, `npm test`, `npm run test:e2e` and `npm run build` (or the combined `check`). Report failures and distinguish pre-existing failures. For documentation-only changes, verify documented behavior, relative links and changed-file formatting; report any broader checks actually run.
 

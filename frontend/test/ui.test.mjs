@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -35,7 +36,7 @@ function load(path) {
   });
   return exports;
 }
-const ui = load(new URL('../src/components/ui/index.ts', import.meta.url).pathname);
+const ui = load(fileURLToPath(new URL('../src/components/ui/index.ts', import.meta.url)));
 const render = (component, props, children) =>
   renderToStaticMarkup(React.createElement(component, props, children));
 

@@ -119,7 +119,7 @@ describe('environment files', () => {
       MAIL_PASSWORD: 'secret#with spaces',
     });
     expect(readEnvFile(pro)).toMatchObject({ DB_HOST: 'pro-host' });
-    expect(statSync(dev).mode & 0o777).toBe(0o600);
+    expectPrivateFile(dev);
     writeFileSync(
       join(directory, '.env.test'),
       'APP_ENV=pro\nNODE_ENV=production\nDB_HOST=test-host\n',
@@ -139,7 +139,7 @@ describe('environment files', () => {
       MAIL_FROM: 'default',
       JWT_SECRET: '',
     });
-    expect(statSync(path).mode & 0o777).toBe(0o600);
+    expectPrivateFile(path);
   });
 
   it('adds new template keys through a volume link and skips subsequent writes', () => {
@@ -166,6 +166,12 @@ describe('environment files', () => {
     writeEnvFile({ MAIL_HOST: 'smtp' }, link);
     expect(readEnvFile(target)).toMatchObject({ DB_HOST: 'mysql', MAIL_HOST: 'smtp' });
     expect(readFileSync(link, 'utf8')).toBe(readFileSync(target, 'utf8'));
-    expect(statSync(target).mode & 0o777).toBe(0o600);
+    expectPrivateFile(target);
   });
 });
+
+function expectPrivateFile(path: string): void {
+  // Windows exposes only the read-only flag through chmod.
+  const mask = process.platform === 'win32' ? 0o700 : 0o777;
+  expect(statSync(path).mode & mask).toBe(0o600);
+}

@@ -3,12 +3,8 @@
   "rootDir": "../src",
   "testRegex": ".*\\.spec\\.ts$",
   "transform": {
-    "^.+\\.ts$": "ts-jest",
-    "^.+\\.js$": "<rootDir>/../test/esm-js-transform.cjs"
+    "^.+\\.ts$": "ts-jest"
   },
-  "transformIgnorePatterns": [
-    "<rootDir>/../node_modules/(?!sanitize-html/node_modules/(htmlparser2|domhandler|domutils|domelementtype|entities)/)"
-  ],
   "moduleNameMapper": {
     "^src/(.*)$": "<rootDir>/$1"
   },

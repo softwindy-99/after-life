@@ -4,13 +4,13 @@ React + Vite 客户端。源码、依赖和构建产物位于 `frontend/`，环�
 
 ## 命令与联调
 
-使用 Node.js 22.12+，以下命令在 `frontend/` 执行：
+使用 Node.js 24.15+ (24.x) / 26+，以下命令在 `frontend/` 执行：
 
 | 命令                                    | 用途                                              |
 | --------------------------------------- | ------------------------------------------------- |
 | `npm install` / `npm run dev`           | 安装依赖 / 启动开发服务，端口 5173                |
 | `npm run build`                         | pro 模式检查并构建到 `dist/`                      |
-| `npm start` / `npm run preview`         | 通过 Nest 预览两端构建产物，默认端口 3000         |
+| `npm start`                             | 通过 Nest 预览两端构建产物，默认端口 3000         |
 | `npm run lint` / `npm run format:check` | 代码与格式检查                                    |
 | `npm test`                              | 组件契约、布局、启动状态、API 代理及 SPA 回退回归 |
 | `npm run test:ui`                       | Chromium 浏览器回归，启动本地 Vite 并模拟 API     |
@@ -25,7 +25,7 @@ React + Vite 客户端。源码、依赖和构建产物位于 `frontend/`，环�
 
 例如在根目录 `.env` 中设置 `VITE_API_PROXY_TARGET=http://localhost:3001`，再启动开发服务。`VITE_*` 会进入客户端环境，不得放入秘密。修改 API 基础地址后需重新构建前端。
 
-在根目录执行 `npm run build` 后，`npm start` 和 `npm run start:pro` 都由 Nest 在同一端口提供页面和 `/api`，支持直接刷新前端路由。含本地资源的邮件应将后端 `PUBLIC_BASE_URL` 设置为 `https://example.com/api`，与资源代理入口一致；后端配置见 [API README](../backend/README.md)。
+在根目录执行 `npm run build` 后，`npm start` 由 Nest 在同一端口提供页面和 `/api`，支持直接刷新前端路由。含本地资源的邮件应将后端 `PUBLIC_BASE_URL` 设置为 `https://example.com/api`，与资源代理入口一致；后端配置见 [API README](../backend/README.md)。
 
 Docker 镜像使用相同的 Nest 托管方式，入口默认 `http://localhost:8080`，部署见 [Docker 部署](../backend/README.md#docker-部署)。向导使用后端返回的数据库默认值；已配置的数据库密码只显示留空复用提示，修改连接信息后需重新填写密码。
 

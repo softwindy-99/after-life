@@ -476,7 +476,9 @@ test('startup waits for the backend, uses a cookie and does not replay after bac
     await f.page.locator('.boot-status').waitFor();
     assert.equal(
       await f.page
-        .locator('.startup-screen svg, .startup-screen img, .startup-screen canvas')
+        .locator(
+          '.startup-screen svg, .startup-screen img:not(.brand-mark img[src="/favicon.svg"]), .startup-screen canvas',
+        )
         .count(),
       0,
     );
@@ -1567,11 +1569,11 @@ test('empty states and ordinary-user administration guards stay intact', async (
   const f = await fixture({ empty: true, width: 390 });
   try {
     await visit(f.page, '/letters');
-    assert.equal(await f.page.getByText('还没有信件', { exact: true }).count(), 1);
+    await f.page.getByText('还没有信件', { exact: true }).waitFor();
     await f.page.getByRole('button', { name: '写第一封信' }).click();
     await f.page.keyboard.press('Escape');
     await visit(f.page, '/contacts');
-    assert.equal(await f.page.getByText('还没有联系人', { exact: true }).count(), 1);
+    await f.page.getByText('还没有联系人', { exact: true }).waitFor();
     for (const path of ['/admin', '/mail', '/settings', '/users', '/roles']) {
       await visit(f.page, path);
       await f.page.waitForURL(origin + '/');

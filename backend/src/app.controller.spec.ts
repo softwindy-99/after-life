@@ -27,12 +27,12 @@ describe('AppController', () => {
       jest.spyOn(setupEnv, 'isRuntimeConfigured').mockReturnValue(true);
 
       expect(appController.getServerInfo()).toEqual({
-        version: '1.0.0',
+        version: '1.1.0',
         status: 'ready',
         ipAddress: expect.any(String),
         supportedClientVersion: {
           min: '0.0.0',
-          max: '1.0.0',
+          max: '1.1.0',
         },
       });
     });

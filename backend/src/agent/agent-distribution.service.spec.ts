@@ -20,7 +20,9 @@ describe('AgentDistributionService', () => {
       expect(createHash('sha256').update(service.tarball()).digest('hex')).toBe(
         manifest.archiveSha256,
       );
-      const names = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n');
+      const names = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' })
+        .trim()
+        .split(/\r?\n/);
       expect(names).toEqual(bundle.files.map((file) => `${bundle.name}/${file.path}`));
       execFileSync('tar', ['-xzf', archive, '-C', directory]);
       for (const file of bundle.files) {

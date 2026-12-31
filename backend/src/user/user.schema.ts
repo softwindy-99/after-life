@@ -26,7 +26,7 @@ export const adminUpdateUserSchema = newUserSchema
   .refine((value) => Object.keys(value).length > 0);
 const pageNumber = z
   .union([z.number(), z.string().regex(/^\d+$/)])
-  .pipe(z.coerce.number().int().positive());
+  .pipe(z.coerce.number<string | number>().int().positive());
 export const userListSchema = z
   .object({
     page: pageNumber.pipe(z.number().max(1_000_000)).default(1),

@@ -226,7 +226,7 @@ export class NotificationService {
     const dailyReminderEnabled =
       typeof input.dailyReminderEnabled === 'boolean'
         ? input.dailyReminderEnabled
-        : fallback?.dailyReminderEnabled ?? true;
+        : (fallback?.dailyReminderEnabled ?? true);
     const dailyReminderTime = input.dailyReminderTime ?? fallback?.dailyReminderTime ?? '09:00';
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(dailyReminderTime)) {
       throw new BadRequestException('dailyReminderTime must use HH:mm format');
@@ -242,7 +242,7 @@ export class NotificationService {
     const letterWarningEnabled =
       typeof input.letterWarningEnabled === 'boolean'
         ? input.letterWarningEnabled
-        : fallback?.letterWarningEnabled ?? true;
+        : (fallback?.letterWarningEnabled ?? true);
     const letterWarningMinutes = input.letterWarningMinutes ?? fallback?.letterWarningMinutes ?? 60;
     if (
       !Number.isInteger(letterWarningMinutes) ||

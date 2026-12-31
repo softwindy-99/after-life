@@ -34,7 +34,7 @@ export function registerActionTools(
     action: (input: z.output<z.ZodObject<S>>) => Promise<object>,
   ): void {
     if (!scopes.every((scope) => principal.mcpScopes.includes(scope))) return;
-    server.registerTool<z.ZodRawShape, z.ZodObject<S, 'strict'>>(
+    server.registerTool<z.ZodRawShape, z.ZodObject<S, z.core.$strict>>(
       name,
       {
         description,
@@ -50,9 +50,9 @@ export function registerActionTools(
         audit.execute(
           name,
           principal.uuid,
-          typeof input.letterUuid === 'string'
+          'letterUuid' in input && typeof input.letterUuid === 'string'
             ? input.letterUuid
-            : typeof input.resourceUuid === 'string'
+            : 'resourceUuid' in input && typeof input.resourceUuid === 'string'
               ? input.resourceUuid
               : undefined,
           () => action(input as z.output<z.ZodObject<S>>),

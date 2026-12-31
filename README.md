@@ -56,9 +56,9 @@ docker compose up -d --build
 
 ### 本地运行 / Run locally
 
-准备 Node.js 22.12 或更高版本及可连接的 MySQL 服务，然后安装依赖并启动开发环境。
+准备 Node.js 24.15+（24.x）或 26+，以及可连接的 MySQL 服务，然后安装依赖并启动开发环境。
 
-Install Node.js 22.12 or later and have a MySQL server ready. Then install the dependencies and start the development servers.
+Install Node.js 24.15+ (24.x) or 26+ and have a MySQL server ready. Then install the dependencies and start the development servers.
 
 ```sh
 npm run bootstrap
